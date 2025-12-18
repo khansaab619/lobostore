@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOBO | Tops Collection</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    
+    <style>
+        /* [COPYING CSS VARIABLES & BASE STYLES FROM MAIN THEME] */
+        :root {
+            --color-maroon: #9A1C21;
+            --color-yellow: #E4BF4F;
+            --color-purple: #5A1890;
+            --color-black: #0C0C0C;
+            --color-dark-grey: #161616;
+            --color-medium-grey: #717171;
+            --color-light-grey: #9F9F9F;
+            --color-white: #FFFFFF;
+            --font-heading: 'Bebas Neue', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 8rem;
+            --transition-medium: 0.4s ease;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--color-black); color: var(--color-white); font-family: var(--font-body); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+
+        /* Cursor */
+        .cursor { position: fixed; width: 20px; height: 20px; border: 2px solid var(--color-yellow); border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); mix-blend-mode: difference; transition: transform 0.1s; }
+        .cursor.hover { width: 50px; height: 50px; background: var(--color-yellow); }
+        .cursor-follower { position: fixed; width: 8px; height: 8px; background: var(--color-yellow); border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); }
+
+        /* Loader */
+        .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-black); z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+        .loader-text { font-family: var(--font-heading); font-size: 5rem; letter-spacing: 0.5em; overflow: hidden; display: flex; }
+        .loader-text span { transform: translateY(100%); }
+        .loader-line { width: 0; height: 3px; background: linear-gradient(90deg, var(--color-maroon), var(--color-yellow)); margin-top: 2rem; }
+
+        /* Nav */
+        .nav { position: fixed; top: 0; left: 0; width: 100%; padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; mix-blend-mode: difference; }
+        .nav-logo { font-family: var(--font-heading); font-size: 1.8rem; letter-spacing: 0.3em; color: white; }
+        .nav-menu { display: flex; gap: 2rem; list-style: none; }
+        .nav-link { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; color: white; position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--color-yellow); transition: 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        
+        /* Mobile Nav Logic (Same as fixed code) */
+        .nav-toggle { display: none; flex-direction: column; gap: 5px; z-index: 1002; }
+        .nav-toggle span { width: 25px; height: 2px; background: white; transition: 0.3s; }
+        .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .nav-toggle.active span:nth-child(2) { opacity: 0; }
+        .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        @media (max-width: 1024px) {
+            .nav-menu { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background: linear-gradient(180deg, #000 0%, #1a052e 100%); flex-direction: column; justify-content: center; align-items: center; transition: 0.4s; z-index: 1001; mix-blend-mode: normal; }
+            .nav-menu.active { right: 0; }
+            .nav-toggle { display: flex; }
+            .nav-link { font-size: 1.5rem; font-family: var(--font-heading); color: #fff !important; text-shadow: 0 2px 5px rgba(0,0,0,0.5); }
+        }
+
+        /* Page Layout */
+        .page-header { padding: 180px 4rem 4rem; text-align: center; }
+        .page-title { font-family: var(--font-heading); font-size: clamp(4rem, 10vw, 8rem); line-height: 0.9; }
+        .page-subtitle { color: var(--color-light-grey); margin-top: 1rem; letter-spacing: 0.1em; }
+
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 2rem; 
+            padding: 0 4rem 8rem; 
+        }
+
+        /* Product Card Styles (Identical to Home) */
+        .product-card { background: var(--color-dark-grey); border-radius: 16px; overflow: hidden; position: relative; cursor: pointer; transform-style: preserve-3d; perspective: 1000px; }
+        .product-image { height: 420px; overflow: hidden; position: relative; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+        .product-card:hover .product-image img { transform: scale(1.1); }
+        .product-badge { position: absolute; top: 1rem; left: 1rem; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; border-radius: 50px; z-index: 2; }
+        .badge-new { background: var(--color-maroon); color: white; }
+        .product-quick-add { position: absolute; bottom: 0; left: 0; width: 100%; padding: 2rem; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); transform: translateY(100%); transition: 0.4s; }
+        .product-card:hover .product-quick-add { transform: translateY(0); }
+        .quick-add-btn { width: 100%; padding: 1rem; background: white; color: black; font-weight: 700; text-transform: uppercase; border-radius: 8px; transition: 0.3s; }
+        .quick-add-btn:hover { background: var(--color-yellow); }
+        .product-info { padding: 2rem; }
+        .product-name { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.5rem; transition: color 0.3s; }
+        .product-card:hover .product-name { color: var(--color-yellow); }
+        .product-price { font-weight: 700; font-size: 1.25rem; }
+
+        /* Footer (Minimal) */
+        .footer { background: var(--color-dark-grey); padding: 4rem; text-align: center; border-top: 1px solid #222; }
+        .footer-copy { color: var(--color-medium-grey); font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .nav { padding: 1.5rem; }
+            .page-header { padding: 150px 1.5rem 3rem; }
+            .product-grid { padding: 0 1.5rem 4rem; grid-template-columns: 1fr; }
+            .cursor, .cursor-follower { display: none; }
+        } 
+
+        .footer {
+            background: var(--color-dark-grey);
+            padding: var(--space-xl) var(--space-lg) var(--space-lg);
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            letter-spacing: 0.3em;
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-description {
+            color: var(--color-light-grey);
+            margin-bottom: var(--space-md);
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--color-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-fast);
+        }
+
+        .social-link:hover {
+            background: var(--color-yellow);
+            color: var(--color-black);
+            transform: translateY(-5px);
+        }
+
+        .footer-column h4 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            letter-spacing: 0.15em;
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            color: var(--color-light-grey);
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-yellow);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--color-black);
+            flex-wrap: wrap;
+            gap: var(--space-md);
+        }
+
+        .footer-copyright {
+            color: var(--color-medium-grey);
+            font-size: 0.9rem;
+        }
+
+        .footer-payments {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        .payment-icon {
+            width: 50px;
+            height: 30px;
+            background: var(--color-black);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--color-light-grey);
+        }
+
+        /* ============================================
+           RESPONSIVE STYLES
+        ============================================ */
+        @media (max-width: 768px) {
+            :root {
+                --space-lg: 2rem;
+                --space-xl: 4rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .featured-collection {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-item.large {
+                grid-row: auto;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .product-card {
+                flex: 0 0 280px;
+            }
+
+            .cursor, .cursor-follower {
+                display: none;
+            }
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+        ============================================ */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--color-maroon), var(--color-yellow), var(--color-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        } 
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div class="loader">
+        <div class="loader-text"><span>L</span><span>O</span><span>B</span><span>O</span></div>
+        <div class="loader-line"></div>
+    </div>
+
+    <nav class="nav">
+        <a href="my.html" class="nav-logo">LOBO</a>
+        <ul class="nav-menu">
+            <li><a href="my.html" class="nav-link">Home</a></li>
+            <li><a href="top.html" class="nav-link" style="color:var(--color-yellow)">Tops</a></li>
+            <li><a href="bottom.html" class="nav-link">Bottoms</a></li>
+            <li><a href="access.html" class="nav-link">Accessories</a></li>
+        </ul>
+        <button class="nav-toggle"><span></span><span></span><span></span></button>
+    </nav>
+
+    <header class="page-header">
+        <h1 class="page-title">UPPER <span style="color:var(--color-maroon)">GEAR</span></h1>
+        <p class="page-subtitle">Hoodies, Tees, and Outerwear built for the streets.</p>
+    </header>
+
+    <section class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&h=800&fit=crop" alt="Hoodie">
+                <span class="product-badge badge-new">New</span>
+                <div class="product-quick-add"><button class="quick-add-btn">Order Now</button></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">RAW EDGE HOODIE</h3>
+                <div class="product-price price-current">$89.00</div>
+            </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=800&fit=crop" alt="Tee">
+                <div class="product-quick-add"><button class="quick-add-btn">Order Now</button></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">BOLD GRAPHIC TEE</h3>
+                <div class="product-price price-current">$42.00</div>
+            </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&h=800&fit=crop" alt="Jacket">
+                <div class="product-quick-add"><button class="quick-add-btn">Order Now</button></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">LOBO BOMBER JACKET</h3>
+                <div class="product-price price-current">$189.00</div>
+            </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=800&fit=crop" alt="Sweatshirt">
+                <div class="product-quick-add"><button class="quick-add-btn">Order Now</button></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">OVERSIZED CREW</h3>
+                <div class="product-price price-current">$75.00</div>
+            </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?w=600&h=800&fit=crop" alt="Fleece">
+                <div class="product-quick-add"><button class="quick-add-btn">Order Now</button></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">SHERPA FLEECE</h3>
+                <div class="product-price price-current">$95.00</div>
+            </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card">
+            <div class="product-image">
+                <img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600&h=800&fit=crop" alt="Knit">
+                <div class="product-quick-add"><button class="quick-add-btn">Order Now</button></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-name">CHUNKY KNIT</h3>
+                <div class="product-price price-current">$105.00</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="footer-logo">LOBO</div>
+                <p class="footer-description">
+                    Bold fashion for the fearless. We create clothing that speaks louder than words — 
+                    sharp, raw, and unapologetically authentic.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.162c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>SHOP</h4>
+                <ul class="footer-links">
+                    <li><a href="tops.html">Tops</a></li>
+                    <li><a href="bottoms.html">Bottoms</a></li>
+                    <li><a href="accessories.html">Accessories</a></li>
+                    <li><a href="#new-arrivals">New Arrivals</a></li>
+                    <li><a href="#sale">Sale</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>ABOUT</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Affiliates</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright" style="display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: center;">
+                © 2025 LOBO Store. All rights reserved. 
+                <span style="opacity: 0.5; margin: 0 5px;">|</span>
+                Designed & Developed By 
+                <a href="https://www.linkedin.com/in/mdabdallahkhan?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="developer-link" style="font-weight: 700; color: #fff; margin-left: 5px; display: inline-block;">
+                    MD ABDALLAH KHAN
+                </a>
+            </p>
+            <div class="footer-payments">
+                <span class="payment-icon">VISA</span>
+                <span class="payment-icon">MC</span>
+                <span class="payment-icon">AMEX</span>
+                <span class="payment-icon">PAYPAL</span>
+                <span class="payment-icon">APPLE</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Footer Developer Name Animation
+        const devLink = document.querySelector('.developer-link');
+        
+        if(devLink) {
+            devLink.addEventListener('mouseenter', () => {
+                gsap.to(devLink, {
+                    color: '#E4BF4F',       // Changes to Yellow
+                    letterSpacing: '2px',   // Spreads letters
+                    scale: 1.1,             // Grows slightly
+                    textShadow: '0 0 10px rgba(228, 191, 79, 0.5)', // Glow effect
+                    duration: 0.4,
+                    ease: 'back.out(1.7)'
+                });
+            });
+
+            devLink.addEventListener('mouseleave', () => {
+                gsap.to(devLink, {
+                    color: '#FFFFFF',
+                    letterSpacing: '0px',
+                    scale: 1,
+                    textShadow: 'none',
+                    duration: 0.4,
+                    ease: 'power2.out'
+                });
+            });
+        }
+    </script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Loader
+        const loaderTl = gsap.timeline();
+        loaderTl.to('.loader-text span', { y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' })
+                .to('.loader-line', { width: '200px', duration: 1 })
+                .to('.loader', { yPercent: -100, duration: 1, ease: 'power4.inOut' });
+
+        // Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+            gsap.to(cursorFollower, { x: e.clientX, y: e.clientY, duration: 0.3 });
+        });
+        document.querySelectorAll('a, button, .product-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Mobile Menu
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Entry Animation
+        gsap.from('.product-card', {
+            y: 50, opacity: 0, duration: 1, stagger: 0.1, ease: 'power3.out', delay: 2.2
+        });
+
+        // WhatsApp Logic
+        const WHATSAPP_NUMBER = "1234567890"; // REPLACE THIS
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const name = card.querySelector('.product-name').innerText;
+                const price = card.querySelector('.price-current').innerText;
+                const msg = `Hi LOBO, I want to order the *${name}* for *${price}*.`;
+                window.open(`https://wa.me/${+919390619619}?text=${encodeURIComponent(msg)}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>

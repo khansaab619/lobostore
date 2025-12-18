@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOBO STORE | Bold Fashion, Raw Style</title> 
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    
+    
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Loading Screen -->
+    <div class="loader">
+        <div class="loader-text">
+            <span>L</span><span>O</span><span>B</span><span>O</span>
+        </div>
+        <div class="loader-line"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="nav-logo">LOBO</a>
+        
+        <ul class="nav-menu">
+            <li><a href="#new-arrivals" class="nav-link">New Arrivals</a></li>
+            <li><a href="#combos" class="nav-link">Combos</a></li>
+            <li><a href="#winter" class="nav-link">Winter Wear</a></li>
+            <li><a href="#" class="nav-link">Tops</a></li>
+            <li><a href="#" class="nav-link">Bottoms</a></li>
+            <li><a href="#" class="nav-link">Accessories</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <button class="nav-toggle" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="#" class="nav-cart">
+            Cart
+            <span class="nav-cart-count">3</span>
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <div class="hero-bg-grain"></div>
+            <div class="hero-color-splash maroon"></div>
+            <div class="hero-color-splash yellow"></div>
+            <div class="hero-color-splash purple"></div>
+        </div>
+
+        <div class="hero-content">
+            <p class="hero-tagline">Bold Fashion • Raw Style</p>
+            
+            <h1 class="hero-title">
+                <span class="hero-title-line"><span>WEAR</span></span>
+                <span class="hero-title-line"><span class="accent-maroon">YOUR</span></span>
+                <span class="hero-title-line"><span class="accent-yellow">WILD</span></span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Sharp typography. Loud colors. Textured layers. 
+                Fashion that feels like merch for the bold.
+            </p>
+
+            <div class="hero-cta">
+                <a href="#new-arrivals" class="btn btn-primary">
+                    Shop Collection
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="#View-Lookbook" class="btn btn-outline">
+                    View Lookbook
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="marquee">
+        <div class="marquee-content">
+            <span class="marquee-item">FREE SHIPPING OVER $100</span>
+            <span class="marquee-item">NEW WINTER COLLECTION</span>
+            <span class="marquee-item">UP TO 40% OFF COMBOS</span>
+            <span class="marquee-item">LIMITED EDITION DROPS</span>
+            <span class="marquee-item">FREE SHIPPING OVER $100</span>
+            <span class="marquee-item">NEW WINTER COLLECTION</span>
+            <span class="marquee-item">UP TO 40% OFF COMBOS</span>
+            <span class="marquee-item">LIMITED EDITION DROPS</span>
+        </div>
+    </div>
+
+    <!-- New Arrivals Section (Horizontal Scroll) -->
+    <section id="new-arrivals" class="section horizontal-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="section-title-char">N</span><span class="section-title-char">E</span><span class="section-title-char">W</span>
+                <span class="section-title-char"> </span>
+                <span class="section-title-char">A</span><span class="section-title-char">R</span><span class="section-title-char">R</span><span class="section-title-char">I</span><span class="section-title-char">V</span><span class="section-title-char">A</span><span class="section-title-char">L</span><span class="section-title-char">S</span>
+            </h2>
+            <a href="#" class="section-link">
+                View All
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="horizontal-wrapper" id="horizontal-scroll">
+            <!-- Product Card 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&h=800&fit=crop" alt="Raw Edge Hoodie">
+                    <span class="product-badge new">New</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Hoodies</span>
+                    <h3 class="product-name">RAW EDGE HOODIE</h3>
+                    <div class="product-price">
+                        <span class="price-current">$89.00</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=800&fit=crop" alt="Street Cargo Pants">
+                    <span class="product-badge new">New</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Bottoms</span>
+                    <h3 class="product-name">STREET CARGO PANTS</h3>
+                    <div class="product-price">
+                        <span class="price-current">$120.00</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=800&fit=crop" alt="Graphic Tee">
+                    <span class="product-badge sale">-30%</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Tops</span>
+                    <h3 class="product-name">BOLD GRAPHIC TEE</h3>
+                    <div class="product-price">
+                        <span class="price-current">$42.00</span>
+                        <span class="price-original">$60.00</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&h=800&fit=crop" alt="Bomber Jacket">
+                    <span class="product-badge limited">Limited</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Outerwear</span>
+                    <h3 class="product-name">LOBO BOMBER JACKET</h3>
+                    <div class="product-price">
+                        <span class="price-current">$189.00</span>
+                    </div>
+                   
+                </div>
+            </div>
+
+            <!-- Product Card 5 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&h=800&fit=crop" alt="Oversized Sweatshirt">
+                    <span class="product-badge new">New</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Tops</span>
+                    <h3 class="product-name">OVERSIZED CREW</h3>
+                    <div class="product-price">
+                        <span class="price-current">$75.00</span>
+                    </div>
+                  
+                </div>
+            </div>
+
+            <!-- Product Card 6 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600&h=800&fit=crop" alt="Beanie">
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Accessories</span>
+                    <h3 class="product-name">LOBO BEANIE</h3>
+                    <div class="product-price">
+                        <span class="price-current">$35.00</span>
+                    </div>
+                  
+                </div>
+            </div>
+
+            <!-- Product Card 7 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&h=800&fit=crop" alt="Denim Jacket">
+                    <span class="product-badge new">New</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Outerwear</span>
+                    <h3 class="product-name">DISTRESSED DENIM</h3>
+                    <div class="product-price">
+                        <span class="price-current">$145.00</span>
+                    </div>
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Combos Section -->
+    <section id="combos" class="section section-dark">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="section-title-char">F</span><span class="section-title-char">E</span><span class="section-title-char">A</span><span class="section-title-char">T</span><span class="section-title-char">U</span><span class="section-title-char">R</span><span class="section-title-char">E</span><span class="section-title-char">D</span>
+                <span class="section-title-char"> </span>
+                <span class="section-title-char">C</span><span class="section-title-char">O</span><span class="section-title-char">M</span><span class="section-title-char">B</span><span class="section-title-char">O</span><span class="section-title-char">S</span>
+            </h2>
+            <a href="#" class="section-link">
+                View All Combos
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="combos-grid">
+            <!-- Combo Card 1 -->
+            <div class="combo-card">
+                <div class="combo-card-bg" style="background-image: url('https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=800&h=1000&fit=crop');"></div>
+                <div class="combo-card-overlay"></div>
+                <div class="combo-card-content">
+                    <span class="combo-tag">Street Essential</span>
+                    <h3 class="combo-name">THE URBAN KIT</h3>
+                    <p class="combo-description">Hoodie + Cargo Pants + Cap • Perfect everyday combo</p>
+                    <div class="combo-pricing">
+                        <span class="combo-price">$199.00</span>
+                        <span class="combo-savings">Save $50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combo Card 2 -->
+            <div class="combo-card">
+                <div class="combo-card-bg" style="background-image: url('https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=800&h=1000&fit=crop');"></div>
+                <div class="combo-card-overlay"></div>
+                <div class="combo-card-content">
+                    <span class="combo-tag">Winter Ready</span>
+                    <h3 class="combo-name">THE COLD WAVE</h3>
+                    <p class="combo-description">Puffer Jacket + Beanie + Gloves • Stay warm, stay bold</p>
+                    <div class="combo-pricing">
+                        <span class="combo-price">$289.00</span>
+                        <span class="combo-savings">Save $75</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combo Card 3 -->
+            <div class="combo-card">
+                <div class="combo-card-bg" style="background-image: url('https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?w=800&h=1000&fit=crop');"></div>
+                <div class="combo-card-overlay"></div>
+                <div class="combo-card-content">
+                    <span class="combo-tag">Night Out</span>
+                    <h3 class="combo-name">THE DARK RIDER</h3>
+                    <p class="combo-description">Leather Jacket + Black Tee + Slim Jeans • Effortless edge</p>
+                    <div class="combo-pricing">
+                        <span class="combo-price">$349.00</span>
+                        <span class="combo-savings">Save $95</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Winter Wear Section (Horizontal Scroll) -->
+    <section id="winter" class="section winter-section horizontal-section">
+        <span class="winter-bg-element top">WINTER</span>
+        <span class="winter-bg-element bottom">COLLECTION</span>
+        
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="section-title-char">W</span><span class="section-title-char">I</span><span class="section-title-char">N</span><span class="section-title-char">T</span><span class="section-title-char">E</span><span class="section-title-char">R</span>
+                <span class="section-title-char"> </span>
+                <span class="section-title-char">W</span><span class="section-title-char">E</span><span class="section-title-char">A</span><span class="section-title-char">R</span>
+            </h2>
+            <a href="#" class="section-link">
+                Shop Winter
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+
+        <div class="horizontal-wrapper" id="winter-scroll">
+            <!-- Winter Product Cards -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=600&h=800&fit=crop" alt="Puffer Jacket">
+                    <span class="product-badge limited">Limited</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Outerwear</span>
+                    <h3 class="product-name">ARCTIC PUFFER</h3>
+                    <div class="product-price">
+                        <span class="price-current">$220.00</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=600&h=800&fit=crop" alt="Wool Coat">
+                    <span class="product-badge new">New</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Outerwear</span>
+                    <h3 class="product-name">LONG WOOL COAT</h3>
+                    <div class="product-price">
+                        <span class="price-current">$275.00</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?w=600&h=800&fit=crop" alt="Fleece Pullover">
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Tops</span>
+                    <h3 class="product-name">SHERPA FLEECE</h3>
+                    <div class="product-price">
+                        <span class="price-current">$95.00</span>
+                    </div>
+                   
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600&h=800&fit=crop" alt="Thermal Hoodie">
+                    <span class="product-badge sale">-25%</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Hoodies</span>
+                    <h3 class="product-name">THERMAL LINED HOODIE</h3>
+                    <div class="product-price">
+                        <span class="price-current">$82.00</span>
+                        <span class="price-original">$110.00</span>
+                    </div>
+                   
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600&h=800&fit=crop" alt="Knit Sweater">
+                    <span class="product-badge new">New</span>
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Tops</span>
+                    <h3 class="product-name">CHUNKY KNIT SWEATER</h3>
+                    <div class="product-price">
+                        <span class="price-current">$105.00</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1520006403909-838d6b92c22e?w=600&h=800&fit=crop" alt="Scarf">
+                    <div class="product-quick-add">
+                        <button class="quick-add-btn">Quick Add</button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Accessories</span>
+                    <h3 class="product-name">WOOL BLEND SCARF</h3>
+                    <div class="product-price">
+                        <span class="price-current">$45.00</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collection Grid -->
+    <section class="section" id="View-Lookbook">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="section-title-char">F</span><span class="section-title-char">E</span><span class="section-title-char">A</span><span class="section-title-char">T</span><span class="section-title-char">U</span><span class="section-title-char">R</span><span class="section-title-char">E</span><span class="section-title-char">D</span>
+            </h2>
+        </div>
+
+        <div class="featured-collection">
+            <div class="featured-item large">
+                <div class="featured-item-bg" style="background-image: url('https://images.unsplash.com/photo-1558171813-4c088753af8f?w=800&h=1200&fit=crop');"></div>
+                <div class="featured-item-overlay"></div>
+                <div class="featured-item-content">
+                    <span class="featured-tag">Bestseller</span>
+                    <h3 class="featured-name">LOBO SIGNATURE JACKET</h3>
+                    <span class="featured-price">$299.00</span>
+                </div>
+            </div>
+
+            <div class="featured-item">
+                <div class="featured-item-bg" style="background-image: url('https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?w=600&h=600&fit=crop');"></div>
+                <div class="featured-item-overlay"></div>
+                <div class="featured-item-content">
+                    <span class="featured-tag" style="background: var(--color-maroon);">Hot</span>
+                    <h3 class="featured-name">GRAPHIC SHORTS</h3>
+                    <span class="featured-price">$65.00</span>
+                </div>
+            </div>
+
+            <div class="featured-item">
+                <div class="featured-item-bg" style="background-image: url('https://images.unsplash.com/photo-1622470953794-aa9c70b0fb9d?w=600&h=600&fit=crop');"></div>
+                <div class="featured-item-overlay"></div>
+                <div class="featured-item-content">
+                    <span class="featured-tag" style="background: var(--color-yellow); color: var(--color-black);">Sale</span>
+                    <h3 class="featured-name">BUCKET HAT</h3>
+                    <span class="featured-price">$38.00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="footer-logo">LOBO</div>
+                <p class="footer-description">
+                    Bold fashion for the fearless. We create clothing that speaks louder than words — 
+                    sharp, raw, and unapologetically authentic.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="TikTok">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>SHOP</h4>
+                <ul class="footer-links">
+                    <li><a href="#new-arrivals">New Arrivals</a></li>
+                    <li><a href="#">Tops</a></li>
+                    <li><a href="#">Bottoms</a></li>
+                    <li><a href="#winter">Outerwear</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">Sale</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>ABOUT</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Affiliates</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">
+                © 2025 LOBO Store. All rights reserved. 
+                <a href="#">Designed & Developed By</a> : <a href="#">MD ABDALLAH KHAN</a>
+            </p>
+            <div class="footer-payments">
+                <span class="payment-icon">VISA</span>
+                <span class="payment-icon">MC</span>
+                <span class="payment-icon">AMEX</span>
+                <span class="payment-icon">PAYPAL</span>
+                <span class="payment-icon">APPLE</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Register GSAP plugins
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        window.addEventListener('load', () => {
+            initLoader();
+        });
+
+        function initApp() {
+            initHeroAnimations();
+            initHorizontalScroll('#new-arrivals', '#horizontal-scroll');
+            initHorizontalScroll('#winter', '#winter-scroll');
+            ScrollTrigger.refresh();
+        }
+
+        // ============================================
+        // CUSTOM CURSOR
+        // ============================================
+        const cursor = document.querySelector('.cursor');
+        const cursorFollower = document.querySelector('.cursor-follower');
+        const interactiveElements = document.querySelectorAll('a, button, .product-card, .combo-card, .featured-item');
+
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1
+            });
+            gsap.to(cursorFollower, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.3
+            });
+        });
+
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // ============================================
+        // LOADING ANIMATION
+        // ============================================
+        function initLoader() {
+            const loader = document.querySelector('.loader');
+            const loaderText = document.querySelectorAll('.loader-text span');
+            const loaderLine = document.querySelector('.loader-line');
+
+            const loaderTl = gsap.timeline({
+                onComplete: () => {
+                    gsap.to(loader, {
+                        yPercent: -100,
+                        duration: 1,
+                        ease: 'power4.inOut',
+                        onComplete: () => {
+                            loader.style.display = 'none';
+                            initApp();
+                        }
+                    });
+                }
+            });
+
+            loaderTl
+                .to(loaderText, {
+                    y: 0,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: 'power3.out'
+                })
+                .to(loaderLine, {
+                    width: '200px',
+                    duration: 1.5,
+                    ease: 'power2.inOut'
+                }, '-=0.3');
+        }
+
+        // ============================================
+        // HERO ANIMATIONS
+        // ============================================
+        function initHeroAnimations() {
+            const heroTl = gsap.timeline();
+
+            // Color splashes
+            heroTl.to('.hero-color-splash', {
+                opacity: 0.6,
+                scale: 1.2,
+                duration: 2,
+                stagger: 0.2,
+                ease: 'power2.out'
+            });
+
+            // Tagline
+            heroTl.from('.hero-tagline', {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                ease: 'power3.out'
+            }, '-=1.5');
+
+            // Title lines
+            heroTl.from('.hero-title-line span', {
+                y: '100%',
+                duration: 1,
+                stagger: 0.15,
+                ease: 'power4.out'
+            }, '-=0.5');
+
+            // Subtitle
+            heroTl.to('.hero-subtitle', {
+                opacity: 1,
+                duration: 0.8,
+                ease: 'power2.out'
+            }, '-=0.3');
+
+            // CTA buttons
+            heroTl.to('.hero-cta', {
+                opacity: 1,
+                duration: 0.8,
+                ease: 'power2.out'
+            }, '-=0.5');
+
+            // Scroll indicator
+            heroTl.to('.hero-scroll-indicator', {
+                opacity: 1,
+                duration: 0.8,
+                ease: 'power2.out'
+            }, '-=0.3');
+
+            // Animate color splashes on scroll
+            gsap.to('.hero-color-splash.maroon', {
+                x: 100,
+                y: -50,
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+
+            gsap.to('.hero-color-splash.yellow', {
+                x: -100,
+                y: 50,
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+
+            gsap.to('.hero-color-splash.purple', {
+                scale: 1.5,
+                opacity: 0.3,
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+        }
+
+        // ============================================
+        // SECTION TITLE ANIMATIONS
+        // ============================================
+        document.querySelectorAll('.section-title').forEach(title => {
+            const chars = title.querySelectorAll('.section-title-char');
+            
+            gsap.to(chars, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.03,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: title,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // ============================================
+        // HORIZONTAL SCROLL SECTIONS
+        // ============================================
+        function initHorizontalScroll(sectionSelector, wrapperSelector) {
+            const section = document.querySelector(sectionSelector);
+            const wrapper = document.querySelector(wrapperSelector);
+            
+            if (!section || !wrapper) return;
+
+            const cards = wrapper.querySelectorAll('.product-card');
+            // Calculate width dynamically
+            const getScrollAmount = () => -(wrapper.scrollWidth - window.innerWidth + 100);
+
+            const tween = gsap.to(wrapper, {
+                x: getScrollAmount,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top top',
+                    end: () => `+=${wrapper.scrollWidth - window.innerWidth}`,
+                    pin: true,
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            });
+
+            // Stagger card entry animations
+            cards.forEach((card, index) => {
+                gsap.from(card, {
+                    opacity: 0,
+                    y: 50,
+                    rotation: 5,
+                    duration: 0.8,
+                    delay: index * 0.1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 80%',
+                        toggleActions: 'play none none reverse'
+                    }
+                });
+            });
+        }
+
+        // ============================================
+        // PRODUCT CARD 3D TILT EFFECT
+        // ============================================
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+
+                gsap.to(card, {
+                    rotateX: rotateX,
+                    rotateY: rotateY,
+                    transformPerspective: 1000,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    rotateX: 0,
+                    rotateY: 0,
+                    duration: 0.5,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // ============================================
+        // COMBO CARDS ANIMATION
+        // ============================================
+        document.querySelectorAll('.combo-card').forEach((card, index) => {
+            gsap.from(card, {
+                opacity: 0,
+                y: 100,
+                scale: 0.9,
+                duration: 1,
+                delay: index * 0.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // ============================================
+        // FEATURED ITEMS ANIMATION
+        // ============================================
+        document.querySelectorAll('.featured-item').forEach((item, index) => {
+            gsap.from(item, {
+                opacity: 0,
+                scale: 0.8,
+                duration: 1,
+                delay: index * 0.15,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // ============================================
+        // NEWSLETTER SECTION ANIMATION
+        // ============================================
+        gsap.from('.newsletter-content', {
+            opacity: 0,
+            y: 80,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.newsletter',
+                start: 'top 70%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // ============================================
+        // MOBILE NAVIGATION LOGIC
+        // ============================================
+        const navToggle = document.querySelector('.nav-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const navLinks = document.querySelectorAll('.nav-link, .btn'); // Include hero buttons
+
+        function toggleMenu() {
+            navToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        }
+
+        navToggle.addEventListener('click', toggleMenu);
+
+        // ============================================
+        // SMOOTH SCROLL FOR LINKS
+        // ============================================
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                
+                // If it's an anchor link #
+                if (href && href.startsWith('#') && href.length > 1) {
+                    e.preventDefault();
+                    
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        toggleMenu();
+                    }
+
+                    // Find target
+                    const target = document.querySelector(href);
+                    
+                    if (target) {
+                        gsap.to(window, {
+                            scrollTo: {
+                                y: target,
+                                offsetY: 50
+                            },
+                            duration: 1.5,
+                            ease: 'power3.inOut'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (navMenu.classList.contains('active') && 
+                !navToggle.contains(e.target) && 
+                !navMenu.contains(e.target)) {
+                toggleMenu();
+            }
+        });
+
+        // ============================================
+        // PARALLAX EFFECTS
+        // ============================================
+        gsap.to('.winter-bg-element.top', {
+            x: -200,
+            scrollTrigger: {
+                trigger: '.winter-section',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1
+            }
+        });
+
+        gsap.to('.winter-bg-element.bottom', {
+            x: 200,
+            scrollTrigger: {
+                trigger: '.winter-section',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1
+            }
+        });
+
+        // ============================================
+        // FOOTER ANIMATION
+        // ============================================
+        gsap.from('.footer-main > *', {
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: '.footer',
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // ============================================
+        // REFRESH SCROLLTRIGGER ON RESIZE
+        // ============================================
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                ScrollTrigger.refresh();
+            }, 250);
+        });
+
+        // ============================================
+        // COLOR SWATCH INTERACTION
+        // ============================================
+        document.querySelectorAll('.color-swatch').forEach(swatch => {
+            swatch.addEventListener('click', function() {
+                const parent = this.closest('.product-colors');
+                parent.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+    
+    </script>
+</body>
+</html>
